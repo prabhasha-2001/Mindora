@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CelebrationBurst } from '../components/CelebrationBurst';
 import { Mascot } from '../components/Mascot';
 import { useGameShell } from '../context/GameShellContext';
 import type { MascotMood } from '../data/gameMeta';
@@ -173,6 +174,7 @@ export function LevelQuizPage() {
 
     return (
       <section className="panel-card complete-card" aria-label="Level complete">
+        <CelebrationBurst active />
         <Mascot id={mascotId} mood="celebrate" size={156} />
         <h1>🎉 Level Complete!</h1>
         <p className="complete-subtitle">{level.title}</p>

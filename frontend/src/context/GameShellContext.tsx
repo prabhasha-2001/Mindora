@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { AppSettings, MascotId, NavRoute } from '../data/gameMeta';
+import { stopAmbientMusic, syncAmbientMusic } from '../utils/music';
 
 export interface CategoryStat {
   attempts: number;
@@ -126,6 +127,11 @@ export function GameShellProvider({
       });
     return () => controller.abort();
   }, [apiBaseUrl]);
+
+  useEffect(() => {
+    syncAmbientMusic(settings.musicEnabled, settings.musicVolume);
+    return () => stopAmbientMusic();
+  }, [settings.musicEnabled, settings.musicVolume]);
 
   useEffect(() => {
     try {
