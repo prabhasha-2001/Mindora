@@ -13,7 +13,7 @@ const MOOD_LINES: Record<MascotMood, string> = {
 };
 
 export function HomePage() {
-  const { nickname, mascotId, setRoute } = useGameShell();
+  const { nickname, mascotId, setRoute, totalStars, progress, playerLevel } = useGameShell();
   const [mood, setMood] = useState<MascotMood>('happy');
   const mascot = MASCOTS.find((m) => m.id === mascotId) ?? MASCOTS[0];
   const nextMoodOrder: MascotMood[] = ['happy', 'curious', 'celebrate', 'encourage', 'sleep'];
@@ -71,29 +71,29 @@ export function HomePage() {
         <article className="stat-card">
           <span className="stat-icon" aria-hidden="true">⭐</span>
           <div>
-            <p className="stat-value">0 / 132</p>
+            <p className="stat-value">{totalStars} / 132</p>
             <p className="stat-label">Stars Earned</p>
           </div>
         </article>
         <article className="stat-card">
           <span className="stat-icon" aria-hidden="true">✨</span>
           <div>
-            <p className="stat-value">0 XP</p>
-            <p className="stat-label">Explorer Level 1</p>
+            <p className="stat-value">{progress.xp} XP</p>
+            <p className="stat-label">Explorer Level {playerLevel}</p>
           </div>
         </article>
         <article className="stat-card">
           <span className="stat-icon" aria-hidden="true">🔥</span>
           <div>
-            <p className="stat-value">0 Days</p>
+            <p className="stat-value">{progress.streakDays} Days</p>
             <p className="stat-label">Daily Streak</p>
           </div>
         </article>
         <article className="stat-card">
           <span className="stat-icon" aria-hidden="true">🪙</span>
           <div>
-            <p className="stat-value">50</p>
-            <p className="stat-label">Starter Coins</p>
+            <p className="stat-value">{progress.coins}</p>
+            <p className="stat-label">Sparkle Coins</p>
           </div>
         </article>
       </section>

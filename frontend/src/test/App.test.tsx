@@ -70,4 +70,29 @@ describe('Mindora home shell & navigation', () => {
     expect(await screen.findByText(/stars: 2 \/ 5/i)).toBeInTheDocument();
     expect(screen.getByText(/gem matched: 1 \/ 1/i)).toBeInTheDocument();
   });
+
+  it('plays through Level 1 and awards stars and XP on completion', async () => {
+    render(<App />);
+    await screen.findByText(/local play/i);
+
+    fireEvent.click(screen.getByRole('button', { name: /play adventure/i }));
+    fireEvent.click(screen.getByRole('button', { name: /play level/i }));
+
+    // Q1: 2, 4, 6, 8, ? -> 10
+    expect(await screen.findByRole('heading', { name: /which number comes next/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /10/i }));
+    expect(await screen.findByText(/sparkling thinking/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /next puzzle/i }));
+
+    // Q2: alternating circle -> Red Circle
+    fireEvent.click(await screen.findByRole('button', { name: /red circle/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /next puzzle/i }));
+
+    // Q3: odd one out -> Carrot
+    fireEvent.click(await screen.findByRole('button', { name: /carrot/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /finish level/i }));
+
+    expect(await screen.findByRole('heading', { name: /level complete/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/earned 3 out of 3 stars/i)).toBeInTheDocument();
+  });
 });

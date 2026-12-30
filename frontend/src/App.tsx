@@ -3,6 +3,7 @@ import { NavBar } from './components/NavBar';
 import { env } from './config/env';
 import { GameShellProvider, useGameShell } from './context/GameShellContext';
 import { HomePage } from './pages/HomePage';
+import { LevelQuizPage } from './pages/LevelQuizPage';
 import { ModesPage } from './pages/ModesPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { PlayPage } from './pages/PlayPage';
@@ -22,6 +23,7 @@ function MindoraShell() {
         {route === 'worlds' && <WorldsPage />}
         {route === 'modes' && <ModesPage />}
         {route === 'play' && <PlayPage />}
+        {route === 'level' && <LevelQuizPage />}
         {route === 'progress' && <ProgressPage />}
         {route === 'profile' && <ProfilePage />}
         {route === 'settings' && <SettingsPage />}
