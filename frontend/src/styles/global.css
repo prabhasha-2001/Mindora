@@ -1362,3 +1362,82 @@ select {
   padding: 8px 16px;
   border-radius: 999px;
 }
+
+/* Memory Match & Pattern Builder */
+.memory-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 560px) {
+  .memory-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  min-height: 76px;
+  border-radius: var(--radius-lg);
+  border: 3px solid rgba(124, 92, 250, 0.22);
+  background: linear-gradient(135deg, var(--color-violet), var(--color-sky));
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 16px rgba(91, 63, 246, 0.16);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.memory-card.is-open {
+  background: #ffffff;
+  color: var(--color-ink);
+  transform: scale(1.03);
+}
+
+.memory-card.is-matched {
+  border-color: #059669;
+  background: #d1fae5;
+}
+
+.is-solved-slot {
+  background: #d1fae5 !important;
+  border: 2.5px solid #059669 !important;
+}
+
+.rotation-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rotation-stage {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.rotation-tile {
+  width: 84px;
+  height: 84px;
+  border-radius: var(--radius-lg);
+  border: 3px solid rgba(124, 92, 250, 0.24);
+  background: var(--color-surface-soft);
+  font-size: 2.4rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}

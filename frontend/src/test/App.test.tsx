@@ -95,4 +95,20 @@ describe('Mindora home shell & navigation', () => {
     expect(await screen.findByRole('heading', { name: /level complete/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/earned 3 out of 3 stars/i)).toBeInTheDocument();
   });
+
+  it('launches memory match and drag/tap pattern builder from modes', async () => {
+    render(<App />);
+    await screen.findByText(/local play/i);
+
+    fireEvent.click(screen.getAllByRole('button', { name: /modes/i })[0]);
+    fireEvent.click(screen.getByRole('button', { name: /start memory/i }));
+    expect(await screen.findByRole('heading', { name: /animal memory match/i })).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /hidden card/i })).toHaveLength(12);
+
+    fireEvent.click(screen.getByRole('button', { name: /back to modes/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start visual/i }));
+    expect(await screen.findByRole('heading', { name: /pattern builder/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /star \(tap or drag\)/i }));
+    expect(await screen.findByText(/pattern complete/i)).toBeInTheDocument();
+  });
 });

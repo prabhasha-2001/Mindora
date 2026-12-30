@@ -1,5 +1,7 @@
 import { AmbientBackdrop } from './components/AmbientBackdrop';
+import { MemoryMatchGame } from './components/MemoryMatchGame';
 import { NavBar } from './components/NavBar';
+import { PatternPuzzleGame } from './components/PatternPuzzleGame';
 import { env } from './config/env';
 import { GameShellProvider, useGameShell } from './context/GameShellContext';
 import { HomePage } from './pages/HomePage';
@@ -24,6 +26,8 @@ function MindoraShell() {
         {route === 'modes' && <ModesPage />}
         {route === 'play' && <PlayPage />}
         {route === 'level' && <LevelQuizPage />}
+        {route === 'memory' && <MemoryMatchGame />}
+        {route === 'pattern' && <PatternPuzzleGame />}
         {route === 'progress' && <ProgressPage />}
         {route === 'profile' && <ProfilePage />}
         {route === 'settings' && <SettingsPage />}

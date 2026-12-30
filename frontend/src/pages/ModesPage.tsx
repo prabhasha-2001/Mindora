@@ -2,7 +2,30 @@ import { useGameShell } from '../context/GameShellContext';
 import { GAME_MODES } from '../data/gameMeta';
 
 export function ModesPage() {
-  const { setRoute } = useGameShell();
+  const { setRoute, startLevel } = useGameShell();
+
+  const handleLaunch = (modeId: string) => {
+    switch (modeId) {
+      case 'adventure':
+        setRoute('worlds');
+        break;
+      case 'quick':
+        startLevel('hf-1');
+        break;
+      case 'daily':
+        startLevel('hf-2');
+        break;
+      case 'memory':
+        setRoute('memory');
+        break;
+      case 'visual':
+        setRoute('pattern');
+        break;
+      case 'practice':
+        startLevel('hf-3');
+        break;
+    }
+  };
 
   return (
     <div className="page-stack">
@@ -30,15 +53,9 @@ export function ModesPage() {
             </div>
             <h2>{mode.title}</h2>
             <p>{mode.description}</p>
-            {mode.id === 'visual' ? (
-              <button type="button" className="btn btn-primary" onClick={() => setRoute('play')}>
-                Launch Playground →
-              </button>
-            ) : (
-              <button type="button" className="btn btn-soft" disabled>
-                Coming in Next Milestone
-              </button>
-            )}
+            <button type="button" className="btn btn-primary" onClick={() => handleLaunch(mode.id)}>
+              Start {mode.title.split(' ')[0]} →
+            </button>
           </article>
         ))}
       </div>
