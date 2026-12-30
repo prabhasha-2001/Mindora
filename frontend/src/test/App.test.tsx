@@ -1,18 +1,51 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 
-describe('App shell', () => {
+describe('Mindora home shell & navigation', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    localStorage.clear();
+    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
   });
 
-  it('renders Mindora branding and offline-ready fallback status', async () => {
-    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('offline'));
+  it('renders home screen with animated mascot, play CTA, and offline-ready badge', async () => {
     render(<App />);
 
-    expect(screen.getByAltText(/mindora brain adventure logo/i)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /welcome to mindora/i })).toBeInTheDocument();
-    expect(await screen.findByText(/offline play mode ready/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /hi, explorer/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /play adventure/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /interact with mindi/i })).toBeInTheDocument();
+    expect(await screen.findByText(/local play/i)).toBeInTheDocument();
+  });
+
+  it('navigates between worlds, profile, and switches selected mascot', async () => {
+    render(<App />);
+    await screen.findByText(/local play/i);
+
+    fireEvent.click(screen.getByRole('button', { name: /play adventure/i }));
+    expect(screen.getByRole('heading', { name: /mindora world map/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /happy forest/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /genius galaxy/i })).toBeInTheDocument();
+
+    const profileButtons = screen.getAllByRole('button', { name: /profile/i });
+    fireEvent.click(profileButtons[0]);
+    expect(screen.getByText(/choose your animal mascot/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /ollie/i }));
+    expect(screen.getByText(/companion:/i)).toHaveTextContent('Ollie');
+  });
+
+  it('updates mascot mood on tap and saves animation preference in settings', async () => {
+    render(<App />);
+    await screen.findByText(/local play/i);
+
+    fireEvent.click(screen.getByRole('button', { name: /interact with mindi/i }));
+    expect(screen.getByText(/hiding in happy forest/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /settings/i }));
+    const animToggle = screen.getByLabelText(/animations/i) as HTMLInputElement;
+    expect(animToggle.checked).toBe(true);
+    fireEvent.click(animToggle);
+    expect(animToggle.checked).toBe(false);
   });
 });
