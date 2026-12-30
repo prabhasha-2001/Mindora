@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.analytics import router as analytics_router
 from app.api.players import router as players_router
 from app.api.questions import router as questions_router
 from app.core.config import get_settings
@@ -34,6 +35,7 @@ app.add_middleware(
 
 app.include_router(questions_router)
 app.include_router(players_router)
+app.include_router(analytics_router)
 
 
 @app.get("/")
