@@ -1,6 +1,9 @@
+import { useGameShell } from '../context/GameShellContext';
 import { GAME_MODES } from '../data/gameMeta';
 
 export function ModesPage() {
+  const { setRoute } = useGameShell();
+
   return (
     <div className="page-stack">
       <section className="page-banner">
@@ -27,9 +30,15 @@ export function ModesPage() {
             </div>
             <h2>{mode.title}</h2>
             <p>{mode.description}</p>
-            <button type="button" className="btn btn-soft" disabled>
-              Coming in Playable Level Milestone
-            </button>
+            {mode.id === 'visual' ? (
+              <button type="button" className="btn btn-primary" onClick={() => setRoute('play')}>
+                Launch Playground →
+              </button>
+            ) : (
+              <button type="button" className="btn btn-soft" disabled>
+                Coming in Next Milestone
+              </button>
+            )}
           </article>
         ))}
       </div>

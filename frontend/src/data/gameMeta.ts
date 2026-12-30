@@ -1,6 +1,6 @@
 export type MascotId = 'fox' | 'bunny' | 'owl' | 'panda' | 'squirrel' | 'cat';
 export type MascotMood = 'idle' | 'happy' | 'curious' | 'encourage' | 'celebrate' | 'sleep';
-export type NavRoute = 'home' | 'worlds' | 'modes' | 'progress' | 'profile' | 'settings';
+export type NavRoute = 'home' | 'worlds' | 'modes' | 'play' | 'progress' | 'profile' | 'settings';
 
 export interface MascotInfo {
   id: MascotId;

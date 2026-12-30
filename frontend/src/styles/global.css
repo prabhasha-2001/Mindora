@@ -993,3 +993,81 @@ select {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
+
+/* Phaser Playground */
+.play-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.phaser-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.phaser-status {
+  margin: 4px 0 0;
+  color: var(--color-ink-muted);
+  font-weight: 700;
+}
+
+.phaser-reset-btn {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.phaser-hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.phaser-hud > span {
+  background: var(--color-surface-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.phaser-win-pill {
+  background: #d1fae5 !important;
+  color: #065f46;
+}
+
+.phaser-canvas-host {
+  width: 100%;
+  aspect-ratio: 800 / 460;
+  max-height: 520px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 3px solid rgba(124, 92, 250, 0.2);
+  background: #cfe9ff;
+  touch-action: none;
+  user-select: none;
+}
+
+.phaser-canvas-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+.phaser-controls-tip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-ink-muted);
+}
+
+.loading-scene {
+  text-align: center;
+  padding: 40px 20px;
+}

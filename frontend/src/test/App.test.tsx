@@ -2,6 +2,18 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 
+vi.mock('../game/createMindoraGame', () => ({
+  createMindoraGame: vi.fn((_container: HTMLElement, callbacks: { onStatsChange: (s: unknown) => void }) => {
+    callbacks.onStatsChange({
+      stars: 2,
+      totalStars: 5,
+      shapesMatched: 1,
+      message: 'Mock meadow active',
+    });
+    return { destroy: vi.fn() };
+  }),
+}));
+
 describe('Mindora home shell & navigation', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
@@ -47,5 +59,15 @@ describe('Mindora home shell & navigation', () => {
     expect(animToggle.checked).toBe(true);
     fireEvent.click(animToggle);
     expect(animToggle.checked).toBe(false);
+  });
+
+  it('lazy-loads the interactive Phaser playground with HUD and controls', async () => {
+    render(<App />);
+    await screen.findByText(/local play/i);
+
+    fireEvent.click(screen.getByRole('button', { name: /try playground/i }));
+    expect(await screen.findByRole('heading', { name: /happy forest interactive playground/i })).toBeInTheDocument();
+    expect(await screen.findByText(/stars: 2 \/ 5/i)).toBeInTheDocument();
+    expect(screen.getByText(/gem matched: 1 \/ 1/i)).toBeInTheDocument();
   });
 });

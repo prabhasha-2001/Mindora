@@ -47,9 +47,9 @@ export function HomePage() {
             <button
               type="button"
               className="btn btn-secondary btn-lg"
-              onClick={() => setRoute('modes')}
+              onClick={() => setRoute('play')}
             >
-              ⚡ Quick Training
+              ⚡ Try Playground
             </button>
           </div>
         </div>

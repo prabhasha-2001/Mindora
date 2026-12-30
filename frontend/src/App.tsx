@@ -5,6 +5,7 @@ import { GameShellProvider, useGameShell } from './context/GameShellContext';
 import { HomePage } from './pages/HomePage';
 import { ModesPage } from './pages/ModesPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { PlayPage } from './pages/PlayPage';
 import { ProgressPage } from './pages/ProgressPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { WorldsPage } from './pages/WorldsPage';
@@ -20,6 +21,7 @@ function MindoraShell() {
         {route === 'home' && <HomePage />}
         {route === 'worlds' && <WorldsPage />}
         {route === 'modes' && <ModesPage />}
+        {route === 'play' && <PlayPage />}
         {route === 'progress' && <ProgressPage />}
         {route === 'profile' && <ProfilePage />}
         {route === 'settings' && <SettingsPage />}
